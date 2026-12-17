@@ -7,10 +7,17 @@ namespace NoWingmen.Patches;
 [HarmonyPatch(typeof(TargetListSelector), nameof(TargetListSelector.CheckExclusions))]
 internal static class TargetListSelector_CheckExclusions
 {
+    public static bool SuppressClaims { get; set; }
+
     [SuppressMessage("ReSharper", "UnusedMember.Local")]
     private static void Postfix(Unit u, ref bool __result)
     {
         if (Plugin.MissionState == null)
+        {
+            return;
+        }
+
+        if (SuppressClaims)
         {
             return;
         }
