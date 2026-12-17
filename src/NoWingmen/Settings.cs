@@ -35,11 +35,7 @@ internal sealed class Settings
         }
     }
 
-    public event Action ThemeChanged
-    {
-        add => ThemeManager.ThemeGroupChanged += value;
-        remove => ThemeManager.ThemeGroupChanged -= value;
-    }
+    public event Action? ThemeChanged;
 
     private Settings(
         ConfigEntry<bool> showWing,
@@ -56,6 +52,8 @@ internal sealed class Settings
         ShowTeammatesTargetSelection = showTeammatesTargetSelection;
         LockPreventionEnabled = lockPreventionEnabled;
         Palette = palette;
+
+        ThemeManager.ThemeGroupChanged.AddListener(this, () => ThemeChanged?.Invoke());
     }
 
     public static Settings Init(ConfigFile config)

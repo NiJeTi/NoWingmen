@@ -5,6 +5,23 @@ using UnityEngine;
 namespace NoWingmen.Patches;
 
 [SuppressMessage("ReSharper", "InconsistentNaming")]
+[HarmonyPatch(typeof(UnitMapIcon), nameof(UnitMapIcon.UpdateColor))]
+internal static class UnitMapIcon_UpdateColor
+{
+    [SuppressMessage("ReSharper", "UnusedMember.Local")]
+    private static void Prefix()
+    {
+        TargetListSelector_CheckExclusions.SuppressClaims = true;
+    }
+
+    [SuppressMessage("ReSharper", "UnusedMember.Local")]
+    private static void Finalizer()
+    {
+        TargetListSelector_CheckExclusions.SuppressClaims = false;
+    }
+}
+
+[SuppressMessage("ReSharper", "InconsistentNaming")]
 [HarmonyPatch(typeof(UnitMapIcon), "GetColor")]
 internal static class UnitMapIcon_GetColor
 {
